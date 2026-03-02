@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Restaurante Premium</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles2.css">
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <h2>🍔 Restaurante Premium</h2>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Sabores que enamoran</h1>
+      <p>Disfruta lo mejor de nuestra cocina artesanal</p>
+    </div>
+  </section>
+
+  <!-- FILTROS -->
+  <section class="filters">
+    <button onclick="filtrarProductos('all')">Todos</button>
+    <button onclick="filtrarProductos('pizza')">Pizzas</button>
+    <button onclick="filtrarProductos('sandwich')">Sándwiches</button>
+    <button onclick="filtrarProductos('entrada')">Entradas</button>
+    <button onclick="filtrarProductos('especial')">Especiales</button>
+  </section>
+
+  <!-- PRODUCTOS -->
+  <main class="products">
+
+    <div class="card" data-category="pizza">
+      <img src="https://images.unsplash.com/photo-1594007654729-407eedc4be65?q=80&w=800&auto=format&fit=crop">
+      <div class="card-content">
+        <h4>Pizza Familiar</h4>
+        <p>Mozzarella y pepperoni.</p>
+        <span class="price">$38.000</span>
+        <button onclick="verIngredientes('Mozzarella, pepperoni, salsa artesanal')">
+          Ver ingredientes
+        </button>
+      </div>
+    </div>
+
+    <div class="card" data-category="sandwich">
+      <img src="https://images.unsplash.com/photo-1619096252214-ef06c45683e3?q=80&w=800&auto=format&fit=crop">
+      <div class="card-content">
+        <h4>Sándwich Clásico</h4>
+        <p>Jamón y queso.</p>
+        <span class="price">$18.900</span>
+        <button onclick="verIngredientes('Pan artesanal, jamón, queso, lechuga')">
+          Ver ingredientes
+        </button>
+      </div>
+    </div>
+
+    <div class="card" data-category="entrada">
+      <img src="https://images.unsplash.com/photo-1576107232684-1279f390859f?q=80&w=800&auto=format&fit=crop">
+      <div class="card-content">
+        <h4>Papas Fritas</h4>
+        <p>Crujientes y doradas.</p>
+        <span class="price">$9.000</span>
+        <button onclick="verIngredientes('Papa fresca, sal, aceite vegetal')">
+          Ver ingredientes
+        </button>
+      </div>
+    </div>
+
+    <div class="card" data-category="especial">
+      <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?q=80&w=800&auto=format&fit=crop">
+      <div class="card-content">
+        <h4>Hamburguesa Especial</h4>
+        <p>Carne premium.</p>
+        <span class="price">$25.000</span>
+        <button onclick="verIngredientes('Pan brioche, carne, queso, tocineta')">
+          Ver ingredientes
+        </button>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- MODAL -->
+  <div id="modal" class="modal">
+    <div class="modal-box">
+      <span class="close" onclick="cerrarModal()">&times;</span>
+      <h3>Ingredientes</h3>
+      <p id="listaIngredientes"></p>
+    </div>
+  </div>
+
+  <!-- BOTÓN WHATSAPP -->
+  <a href="https://wa.me/573000000000?text=Hola%20quiero%20hacer%20un%20pedido" class="whatsapp" target="_blank">
+    💬
+  </a>
+
+  <footer>
+    📍 Cúcuta - Colombia | 📞 300 000 0000
+  </footer>
+
+  <script>
+    function filtrarProductos(categoria) {
+      const productos = document.querySelectorAll(".card");
+
+      productos.forEach(producto => {
+        producto.style.display =
+          categoria === "all" || producto.dataset.category === categoria
+            ? "block" : "none";
+      });
+    }
+
+    function verIngredientes(texto) {
+      const modal = document.getElementById("modal");
+      const lista = document.getElementById("listaIngredientes");
+
+      lista.textContent = texto;
+      modal.style.display = "flex";
+    }
+
+    function cerrarModal() {
+      document.getElementById("modal").style.display = "none";
+    }
+
+    window.onclick = function (event) {
+      const modal = document.getElementById("modal");
+      if (event.target === modal) {
+        modal.style.display = "none";
+      }
+    }
+  </script>
+
+</body>
+
+</html>
